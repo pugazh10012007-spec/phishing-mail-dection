@@ -1,0 +1,183 @@
+SECURITY OPERATIONS CENTER (SOC)
+PHISHING AWARENESS REPORT
+
+Report Title: Suspected Phishing Email - DHL Parcel Fee Theme
+Prepared For: Company Employees and Department Managers
+Prepared By: Security Operations Center (SOC)
+Prepared On: 2026-04-14
+Classification: Internal Security Awareness Use
+
+======================================================================
+EXECUTIVE SUMMARY
+======================================================================
+A suspected email claiming to be from "DHL Express" was analyzed by the SOC.
+Based on sender spoofing indicators, suspicious payment URL patterns, urgency
+tactics, and a risky ZIP attachment, this email is classified as PHISHING with
+HIGH confidence.
+
+This report explains how the attack works, what employees should watch for,
+the business risk, and the exact actions to report such emails internally.
+
+======================================================================
+1) EMAIL ANALYSIS
+======================================================================
+Sample Reference:
+- Email ID: phish_003
+- Display Name: DHL Express
+- Sender Address: noreply@dhl-shipping-center.net
+- Subject: Parcel on Hold - Customs Fee Pending
+- Link Found: https://dhl-delivery-fee-payment.com/pay
+- Attachment Found: Customs_Invoice.zip
+
+1.1 Phishing vs Legitimate Determination
+- Verdict: PHISHING
+- Confidence: High
+- Rationale:
+  - Sender domain does not match official DHL domain patterns.
+  - Link domain is lookalike and not an official DHL domain.
+  - Message creates urgency to force immediate payment.
+  - ZIP attachment presents malware delivery risk.
+
+1.2 Sender Address Analysis (Spoofing)
+- Claimed Brand: DHL Express
+- Official Brand Domain (expected): dhl.com
+- Observed Sender Domain: dhl-shipping-center.net
+- Finding:
+  - This is a likely impersonation domain.
+  - The display name appears trusted, but domain identity is inconsistent.
+
+1.3 Suspicious Link / URL Mismatch Analysis
+- URL in message: https://dhl-delivery-fee-payment.com/pay
+- Indicators:
+  - Domain does not match official DHL infrastructure.
+  - Includes social engineering terms ("delivery", "fee", "payment") to look
+    convincing.
+  - Designed to collect payments and/or credentials through a fake portal.
+
+1.4 Social Engineering Tactics Observed
+- Urgency: "Pay the customs fee today"
+- Fear of loss: "to avoid return"
+- Pressure to act quickly: "immediately"
+- Brand trust abuse: attacker pretends to be DHL
+
+1.5 Spelling and Grammar Review
+- No major spelling errors were found.
+- Language is concise and urgent, which is common in modern phishing.
+- Note: Correct grammar does not indicate legitimacy.
+
+1.6 Attachment Risk Analysis
+- Attachment: Customs_Invoice.zip
+- File Type Risk:
+  - ZIP archives can hide malicious scripts/executables.
+  - Attackers use compressed files to bypass simple email filters.
+- Security Position: Treat as high risk and do not open.
+
+======================================================================
+2) INDICATORS OF COMPROMISE (IOCs)
+======================================================================
+Suspicious Email Address:
+- noreply@dhl-shipping-center.net
+
+Suspicious Domains:
+- dhl-shipping-center.net
+- dhl-delivery-fee-payment.com
+
+Suspicious URL:
+- https://dhl-delivery-fee-payment.com/pay
+
+Suspicious Attachment:
+- Customs_Invoice.zip
+
+Potentially Malicious File Type:
+- .zip (compressed archive, possible malware container)
+
+======================================================================
+3) THREAT EXPLANATION
+======================================================================
+How the attack works:
+1. The attacker sends an email that appears to come from a known delivery brand.
+2. The message claims a package issue and requests urgent payment.
+3. The victim is directed to a fake payment page or prompted to open an
+   attachment.
+4. Credentials, card details, or endpoint access may then be stolen.
+
+If a user clicks the link:
+- User may land on a fraudulent page requesting personal/payment credentials.
+- Entered data can be harvested for fraud and account takeover.
+
+If a user opens the attachment:
+- Hidden malware may execute after extraction/opening.
+- Endpoint infection may lead to data theft, ransomware, or remote access.
+
+======================================================================
+4) RISK IMPACT
+======================================================================
+Data Theft:
+- Exposure of personal data, order details, and potentially payment information.
+
+Credential Compromise:
+- Stolen usernames/passwords can be reused against corporate systems.
+
+Malware Infection:
+- Endpoint compromise can spread laterally, disrupt operations, and increase
+  incident response scope.
+
+Financial Loss:
+- Direct fraudulent payments, reimbursement costs, and productivity losses.
+
+Business/Compliance Impact:
+- Possible regulatory implications if sensitive information is exposed.
+
+======================================================================
+5) RECOMMENDATIONS
+======================================================================
+5.1 How Employees Should Identify Phishing Emails
+- Verify sender domain, not only display name.
+- Be suspicious of urgent requests involving payment or credentials.
+- Hover over links and validate destination domain before clicking.
+- Treat unexpected ZIP and macro-enabled attachments as unsafe.
+
+5.2 Security Best Practices
+- Do not click unknown or mismatched links.
+- Do not open unexpected attachments.
+- Never share passwords, OTPs, or banking details by email.
+- Confirm unusual requests using a trusted source (official website, known
+  internal contact, or verified phone number).
+
+5.3 Reporting Steps Inside the Company
+1. Use the mailbox "Report Phishing" control (if available).
+2. Forward suspicious email to the SOC mailbox (example:
+   phishing@company.com) including full headers.
+3. Do not interact further with links/attachments.
+4. If already clicked/opened, immediately notify SOC/IT and follow isolation
+   instructions.
+5. Keep the message for investigation until SOC confirms closure.
+
+======================================================================
+6) AWARENESS SECTION (SIMPLE LANGUAGE)
+======================================================================
+What is phishing?
+Phishing is a fake email that pretends to be real so you trust it. The goal is
+to make you click bad links, open harmful files, or share private information.
+
+5 Quick Tips to Stay Safe:
+1. Pause if the email says "urgent" or threatens consequences.
+2. Check the email address carefully (especially the domain after @).
+3. Hover over links before clicking and verify the real website name.
+4. Never share passwords, OTPs, or payment details through email.
+5. Report suspicious emails to the security team immediately.
+
+======================================================================
+7) CONCLUSION
+======================================================================
+This email is a realistic phishing attempt using trusted-brand impersonation,
+urgency pressure, and suspicious payment/attachment elements. The primary risk
+is credential theft, malware infection, and financial fraud.
+
+Employee awareness and rapid reporting are essential to reduce organizational
+exposure. Security awareness training should continue to emphasize sender
+verification, link validation, attachment caution, and immediate SOC reporting.
+
+======================================================================
+END OF REPORT
+======================================================================

@@ -1,0 +1,133 @@
+[
+  {
+    "id": "phish_001",
+    "label": "phishing",
+    "from_name": "Microsoft Security Team",
+    "from_email": "security-alert@microsoft-support-mail.com",
+    "subject": "Immediate Action Required: Verify your Microsoft 365 Account",
+    "body": "Dear user, We detected unusual activity. Your account will be suspended within 2 hours unless you verify your account now. Click the secure link below and confirm your password to avoid permanent lock.",
+    "links": [
+      "http://microsoft-login-security-check.com/verify"
+    ],
+    "attachments": [],
+    "trusted_domains": [
+      "microsoft.com",
+      "office.com",
+      "outlook.com"
+    ]
+  },
+  {
+    "id": "phish_002",
+    "label": "phishing",
+    "from_name": "Ajay Mehta, CEO",
+    "from_email": "ajay.mehta.ceo@gmail-support-team.com",
+    "subject": "Need 10 gift cards urgently",
+    "body": "I am in a meeting and cannot talk now. Purchase 10 gift cards immediately and share the code by email. This is urgent and confidential.",
+    "links": [],
+    "attachments": [],
+    "trusted_domains": [
+      "company.com"
+    ]
+  },
+  {
+    "id": "phish_003",
+    "label": "phishing",
+    "from_name": "DHL Express",
+    "from_email": "noreply@dhl-shipping-center.net",
+    "subject": "Parcel on Hold - Customs Fee Pending",
+    "body": "Dear customer, Your package is on hold. Pay the customs fee today to avoid return. Open the attached invoice and complete payment immediately.",
+    "links": [
+      "https://dhl-delivery-fee-payment.com/pay"
+    ],
+    "attachments": [
+      "Customs_Invoice.zip"
+    ],
+    "trusted_domains": [
+      "dhl.com"
+    ]
+  },
+  {
+    "id": "phish_004",
+    "label": "phishing",
+    "from_name": "Payroll Desk",
+    "from_email": "payroll-update@company-payroll-secure.com",
+    "subject": "Mandatory payroll re-validation",
+    "body": "Dear employee, due to tax updates you must re-enter bank details and login to continue salary processing. Fill out attached sheet and complete verification before end of day.",
+    "links": [
+      "https://secure-payroll-portal-update.com/login"
+    ],
+    "attachments": [
+      "Payroll_Update_Form.xlsm"
+    ],
+    "trusted_domains": [
+      "company.com"
+    ]
+  },
+  {
+    "id": "phish_005",
+    "label": "phishing",
+    "from_name": "Google Drive",
+    "from_email": "share-notification@googledocs-security.co",
+    "subject": "Document shared with you: Q2 Salary Revision",
+    "body": "You received a confidential document. Login to continue and review changes now. Access will expire today.",
+    "links": [
+      "https://accounts-google-securelogin.com/auth"
+    ],
+    "attachments": [],
+    "trusted_domains": [
+      "google.com",
+      "docs.google.com",
+      "drive.google.com"
+    ]
+  },
+  {
+    "id": "legit_001",
+    "label": "legitimate",
+    "from_name": "IT Operations",
+    "from_email": "it-ops@company.com",
+    "subject": "Scheduled VPN maintenance tonight",
+    "body": "Hello team, VPN service will have scheduled maintenance from 11:00 PM to 11:45 PM. No action is required from your side.",
+    "links": [
+      "https://status.company.com/vpn-maintenance"
+    ],
+    "attachments": [],
+    "trusted_domains": [
+      "company.com",
+      "status.company.com"
+    ]
+  },
+  {
+    "id": "legit_002",
+    "label": "legitimate",
+    "from_name": "HR Team",
+    "from_email": "hr@company.com",
+    "subject": "Open enrollment reminder",
+    "body": "Hi Akash, this is a reminder to complete your annual benefits selection before 30 April using the employee portal.",
+    "links": [
+      "https://intranet.company.com/benefits"
+    ],
+    "attachments": [
+      "Benefits_Guide_2026.pdf"
+    ],
+    "trusted_domains": [
+      "company.com",
+      "intranet.company.com"
+    ]
+  },
+  {
+    "id": "legit_003",
+    "label": "legitimate",
+    "from_name": "Amazon.in",
+    "from_email": "auto-confirm@amazon.com",
+    "subject": "Your order #407-9281931-1123401 has shipped",
+    "body": "Thanks for shopping with us. Your package has shipped. You can track delivery using your Amazon account order page.",
+    "links": [
+      "https://www.amazon.com/gp/your-account/order-details"
+    ],
+    "attachments": [],
+    "trusted_domains": [
+      "amazon.com",
+      "amazon.in"
+    ]
+  }
+]

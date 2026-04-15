@@ -1,0 +1,305 @@
+{
+  "summary": {
+    "total_emails": 8,
+    "risk_breakdown": {
+      "Low": 3,
+      "Medium": 0,
+      "High": 2,
+      "Critical": 3
+    },
+    "attack_type_breakdown": {
+      "Credential theft attempt": 2,
+      "Financial scam / business email compromise": 1,
+      "Malware delivery attempt": 2,
+      "No strong attack pattern": 3
+    },
+    "top_indicators": [
+      {
+        "key": "spoofed_sender_domain",
+        "title": "Spoofed sender/domain mismatch",
+        "count": 5
+      },
+      {
+        "key": "suspicious_link",
+        "title": "Suspicious link",
+        "count": 4
+      },
+      {
+        "key": "credential_request",
+        "title": "Sensitive information request",
+        "count": 3
+      },
+      {
+        "key": "urgent_language",
+        "title": "Urgent or threatening language",
+        "count": 2
+      },
+      {
+        "key": "generic_greeting",
+        "title": "Generic greeting",
+        "count": 2
+      }
+    ],
+    "detection_accuracy_percent": 100.0
+  },
+  "results": [
+    {
+      "id": "phish_001",
+      "label": "phishing",
+      "from_name": "Microsoft Security Team",
+      "from_email": "security-alert@microsoft-support-mail.com",
+      "subject": "Immediate Action Required: Verify your Microsoft 365 Account",
+      "score": 84,
+      "risk_level": "Critical",
+      "likely_attack_type": "Credential theft attempt",
+      "triggered_indicators": [
+        {
+          "key": "spoofed_sender_domain",
+          "title": "Spoofed sender/domain mismatch",
+          "weight": 22,
+          "evidence": "Email references Microsoft but sender domain is 'microsoft-support-mail.com'.",
+          "plain_explanation": "The email says it is from a known company, but the sender address does not match that company's real domain."
+        },
+        {
+          "key": "urgent_language",
+          "title": "Urgent or threatening language",
+          "weight": 12,
+          "evidence": "Urgent language detected: immediate action, within 2 hours, suspended.",
+          "plain_explanation": "The message uses pressure and urgency to make you act without thinking."
+        },
+        {
+          "key": "credential_request",
+          "title": "Sensitive information request",
+          "weight": 20,
+          "evidence": "Sensitive data request phrases found: verify your account, confirm your password.",
+          "plain_explanation": "The email asks for private login or personal details that should not be shared through email."
+        },
+        {
+          "key": "suspicious_link",
+          "title": "Suspicious link",
+          "weight": 22,
+          "evidence": "'http://microsoft-login-security-check.com/verify' uses insecure HTTP. 'microsoft-login-security-check.com' matches common phishing domain patterns. 'microsoft-login-security-check.com' is outside expected trusted domains.",
+          "plain_explanation": "The email includes a link that does not look like an official or trusted site."
+        },
+        {
+          "key": "generic_greeting",
+          "title": "Generic greeting",
+          "weight": 8,
+          "evidence": "Generic greeting found: dear user.",
+          "plain_explanation": "The email uses a generic greeting instead of your real name."
+        }
+      ],
+      "plain_language_summary": "This email is critical risk and looks like a credential theft attempt. The email says it is from a known company, but the sender address does not match that company's real domain. The message uses pressure and urgency to make you act without thinking.",
+      "recommended_action": "Do not click anything, do not reply, and report this email to your security/helpdesk team immediately.",
+      "predicted_label": "phishing",
+      "is_suspicious": true
+    },
+    {
+      "id": "phish_002",
+      "label": "phishing",
+      "from_name": "Ajay Mehta, CEO",
+      "from_email": "ajay.mehta.ceo@gmail-support-team.com",
+      "subject": "Need 10 gift cards urgently",
+      "score": 59,
+      "risk_level": "High",
+      "likely_attack_type": "Financial scam / business email compromise",
+      "triggered_indicators": [
+        {
+          "key": "spoofed_sender_domain",
+          "title": "Spoofed sender/domain mismatch",
+          "weight": 22,
+          "evidence": "Sender domain 'gmail-support-team.com' does not match expected domains ['company.com'].",
+          "plain_explanation": "The sender address is different from the normal domain used for this kind of message."
+        },
+        {
+          "key": "urgent_language",
+          "title": "Urgent or threatening language",
+          "weight": 12,
+          "evidence": "Urgent language detected: urgent.",
+          "plain_explanation": "The message uses pressure and urgency to make you act without thinking."
+        },
+        {
+          "key": "payment_request",
+          "title": "Unexpected payment or gift card request",
+          "weight": 25,
+          "evidence": "Money-related pressure terms found: gift card, share the code.",
+          "plain_explanation": "The sender asks for money or gift cards unexpectedly, which is a common scam tactic."
+        }
+      ],
+      "plain_language_summary": "This email is high risk and looks like a financial scam / business email compromise. The sender address is different from the normal domain used for this kind of message. The message uses pressure and urgency to make you act without thinking.",
+      "recommended_action": "Do not click anything, do not reply, and report this email to your security/helpdesk team immediately.",
+      "predicted_label": "phishing",
+      "is_suspicious": true
+    },
+    {
+      "id": "phish_003",
+      "label": "phishing",
+      "from_name": "DHL Express",
+      "from_email": "noreply@dhl-shipping-center.net",
+      "subject": "Parcel on Hold - Customs Fee Pending",
+      "score": 72,
+      "risk_level": "Critical",
+      "likely_attack_type": "Malware delivery attempt",
+      "triggered_indicators": [
+        {
+          "key": "spoofed_sender_domain",
+          "title": "Spoofed sender/domain mismatch",
+          "weight": 22,
+          "evidence": "Email references Dhl but sender domain is 'dhl-shipping-center.net'.",
+          "plain_explanation": "The email says it is from a known company, but the sender address does not match that company's real domain."
+        },
+        {
+          "key": "suspicious_link",
+          "title": "Suspicious link",
+          "weight": 22,
+          "evidence": "'dhl-delivery-fee-payment.com' matches common phishing domain patterns. 'dhl-delivery-fee-payment.com' is outside expected trusted domains.",
+          "plain_explanation": "The email includes a link that does not look like an official or trusted site."
+        },
+        {
+          "key": "risky_attachment",
+          "title": "Risky attachment type",
+          "weight": 20,
+          "evidence": "Risky attachment types: Customs_Invoice.zip.",
+          "plain_explanation": "The email carries an attachment type often used to install malware."
+        },
+        {
+          "key": "generic_greeting",
+          "title": "Generic greeting",
+          "weight": 8,
+          "evidence": "Generic greeting found: dear customer.",
+          "plain_explanation": "The email uses a generic greeting instead of your real name."
+        }
+      ],
+      "plain_language_summary": "This email is critical risk and looks like a malware delivery attempt. The email says it is from a known company, but the sender address does not match that company's real domain. The email includes a link that does not look like an official or trusted site.",
+      "recommended_action": "Do not click anything, do not reply, and report this email to your security/helpdesk team immediately.",
+      "predicted_label": "phishing",
+      "is_suspicious": true
+    },
+    {
+      "id": "phish_004",
+      "label": "phishing",
+      "from_name": "Payroll Desk",
+      "from_email": "payroll-update@company-payroll-secure.com",
+      "subject": "Mandatory payroll re-validation",
+      "score": 84,
+      "risk_level": "Critical",
+      "likely_attack_type": "Malware delivery attempt",
+      "triggered_indicators": [
+        {
+          "key": "spoofed_sender_domain",
+          "title": "Spoofed sender/domain mismatch",
+          "weight": 22,
+          "evidence": "Sender domain 'company-payroll-secure.com' does not match expected domains ['company.com'].",
+          "plain_explanation": "The sender address is different from the normal domain used for this kind of message."
+        },
+        {
+          "key": "credential_request",
+          "title": "Sensitive information request",
+          "weight": 20,
+          "evidence": "Sensitive data request phrases found: login to continue, bank details.",
+          "plain_explanation": "The email asks for private login or personal details that should not be shared through email."
+        },
+        {
+          "key": "suspicious_link",
+          "title": "Suspicious link",
+          "weight": 22,
+          "evidence": "'secure-payroll-portal-update.com' matches common phishing domain patterns. 'secure-payroll-portal-update.com' is outside expected trusted domains.",
+          "plain_explanation": "The email includes a link that does not look like an official or trusted site."
+        },
+        {
+          "key": "risky_attachment",
+          "title": "Risky attachment type",
+          "weight": 20,
+          "evidence": "Risky attachment types: Payroll_Update_Form.xlsm.",
+          "plain_explanation": "The email carries an attachment type often used to install malware."
+        }
+      ],
+      "plain_language_summary": "This email is critical risk and looks like a malware delivery attempt. The sender address is different from the normal domain used for this kind of message. The email asks for private login or personal details that should not be shared through email.",
+      "recommended_action": "Do not click anything, do not reply, and report this email to your security/helpdesk team immediately.",
+      "predicted_label": "phishing",
+      "is_suspicious": true
+    },
+    {
+      "id": "phish_005",
+      "label": "phishing",
+      "from_name": "Google Drive",
+      "from_email": "share-notification@googledocs-security.co",
+      "subject": "Document shared with you: Q2 Salary Revision",
+      "score": 64,
+      "risk_level": "High",
+      "likely_attack_type": "Credential theft attempt",
+      "triggered_indicators": [
+        {
+          "key": "spoofed_sender_domain",
+          "title": "Spoofed sender/domain mismatch",
+          "weight": 22,
+          "evidence": "Email references Google but sender domain is 'googledocs-security.co'.",
+          "plain_explanation": "The email says it is from a known company, but the sender address does not match that company's real domain."
+        },
+        {
+          "key": "credential_request",
+          "title": "Sensitive information request",
+          "weight": 20,
+          "evidence": "Sensitive data request phrases found: login to continue.",
+          "plain_explanation": "The email asks for private login or personal details that should not be shared through email."
+        },
+        {
+          "key": "suspicious_link",
+          "title": "Suspicious link",
+          "weight": 22,
+          "evidence": "'accounts-google-securelogin.com' matches common phishing domain patterns. 'accounts-google-securelogin.com' is outside expected trusted domains.",
+          "plain_explanation": "The email includes a link that does not look like an official or trusted site."
+        }
+      ],
+      "plain_language_summary": "This email is high risk and looks like a credential theft attempt. The email says it is from a known company, but the sender address does not match that company's real domain. The email asks for private login or personal details that should not be shared through email.",
+      "recommended_action": "Do not click anything, do not reply, and report this email to your security/helpdesk team immediately.",
+      "predicted_label": "phishing",
+      "is_suspicious": true
+    },
+    {
+      "id": "legit_001",
+      "label": "legitimate",
+      "from_name": "IT Operations",
+      "from_email": "it-ops@company.com",
+      "subject": "Scheduled VPN maintenance tonight",
+      "score": 0,
+      "risk_level": "Low",
+      "likely_attack_type": "No strong attack pattern",
+      "triggered_indicators": [],
+      "plain_language_summary": "This email appears low risk because no strong phishing warning signs were detected.",
+      "recommended_action": "No major red flags, but still verify unexpected requests before sharing information.",
+      "predicted_label": "legitimate",
+      "is_suspicious": false
+    },
+    {
+      "id": "legit_002",
+      "label": "legitimate",
+      "from_name": "HR Team",
+      "from_email": "hr@company.com",
+      "subject": "Open enrollment reminder",
+      "score": 0,
+      "risk_level": "Low",
+      "likely_attack_type": "No strong attack pattern",
+      "triggered_indicators": [],
+      "plain_language_summary": "This email appears low risk because no strong phishing warning signs were detected.",
+      "recommended_action": "No major red flags, but still verify unexpected requests before sharing information.",
+      "predicted_label": "legitimate",
+      "is_suspicious": false
+    },
+    {
+      "id": "legit_003",
+      "label": "legitimate",
+      "from_name": "Amazon.in",
+      "from_email": "auto-confirm@amazon.com",
+      "subject": "Your order #407-9281931-1123401 has shipped",
+      "score": 0,
+      "risk_level": "Low",
+      "likely_attack_type": "No strong attack pattern",
+      "triggered_indicators": [],
+      "plain_language_summary": "This email appears low risk because no strong phishing warning signs were detected.",
+      "recommended_action": "No major red flags, but still verify unexpected requests before sharing information.",
+      "predicted_label": "legitimate",
+      "is_suspicious": false
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/email_sample.schema.json",
+  "title": "PhishingEmailSample",
+  "description": "Schema for a single phishing/legitimate email sample used by this project.",
+  "type": "object",
+  "required": [
+    "id",
+    "label",
+    "from_name",
+    "from_email",
+    "subject",
+    "body",
+    "links",
+    "attachments",
+    "trusted_domains"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "label": {
+      "type": "string",
+      "enum": ["phishing", "legitimate", "unknown"]
+    },
+    "from_name": {
+      "type": "string"
+    },
+    "from_email": {
+      "type": "string",
+      "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+    },
+    "subject": {
+      "type": "string"
+    },
+    "body": {
+      "type": "string"
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "attachments": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "trusted_domains": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

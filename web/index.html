@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phishing Email Detection Dashboard</title>
+    <style>
+      :root {
+        --bg-start: #050505;
+        --bg-end: #110909;
+        --surface: rgba(18, 18, 18, 0.94);
+        --surface-soft: rgba(28, 28, 28, 0.96);
+        --surface-border: rgba(229, 9, 20, 0.2);
+        --text: #f4f4f4;
+        --muted: #bfbfbf;
+        --accent: #e50914;
+        --accent-hover: #ff1a2b;
+        --danger: #ff5f7a;
+        --success: #31cc8d;
+        --warning: #f7b955;
+        --code: #ff4557;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        color: var(--text);
+        background: radial-gradient(circle at top left, rgba(229, 9, 20, 0.18), transparent 18%),
+          radial-gradient(circle at bottom right, rgba(255, 26, 43, 0.12), transparent 20%),
+          linear-gradient(180deg, var(--bg-start), var(--bg-end));
+      }
+
+      .container {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 34px 24px 42px;
+      }
+
+      .hero {
+        margin-bottom: 30px;
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-size: clamp(2.4rem, 1.7rem + 1.4vw, 3.6rem);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #ffffff;
+      }
+
+      .hero .subtitle {
+        margin: 14px 0 0;
+        color: var(--muted);
+        max-width: 760px;
+        line-height: 1.8;
+      }
+
+      .panel {
+        background: var(--surface);
+        border: 1px solid rgba(229, 9, 20, 0.18);
+        border-radius: 24px;
+        padding: 28px;
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(16px);
+      }
+
+      .panel h2 {
+        margin: 0;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #f4f8ff;
+      }
+
+      .panel-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 22px;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .kpi-card {
+        background: rgba(16, 28, 48, 0.9);
+        border: 1px solid rgba(62, 164, 255, 0.16);
+        border-radius: 18px;
+        padding: 20px;
+      }
+
+      .kpi-card .label {
+        color: #8ca6d3;
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+      }
+
+      .kpi-card .value {
+        margin-top: 12px;
+        font-size: 1.7rem;
+        font-weight: 700;
+        color: #f4f8ff;
+      }
+
+      .dashboard-grid {
+        margin-top: 26px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+        gap: 24px;
+      }
+
+      .sample-controls {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+
+      .field-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .full {
+        grid-column: 1 / -1;
+      }
+
+      label {
+        display: inline-block;
+        margin-bottom: 8px;
+        color: #c7d5f0;
+        font-size: 0.92rem;
+        font-weight: 600;
+      }
+
+      input,
+      textarea,
+      select {
+        width: 100%;
+        padding: 14px 16px;
+        color: var(--text);
+        background: rgba(9, 18, 34, 0.95);
+        border: 1px solid rgba(62, 164, 255, 0.16);
+        border-radius: 14px;
+        font-size: 0.95rem;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      textarea {
+        min-height: 140px;
+        resize: vertical;
+      }
+
+      input::placeholder,
+      textarea::placeholder {
+        color: #7f96c0;
+      }
+
+      input:focus,
+      textarea:focus,
+      select:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(62, 164, 255, 0.18);
+      }
+
+      .controls {
+        margin-top: 20px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      button {
+        border: none;
+        border-radius: 14px;
+        padding: 12px 22px;
+        font-weight: 700;
+        cursor: pointer;
+        color: #ffffff;
+        transition: transform 0.16s ease, filter 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      button:hover {
+        transform: translateY(-1px);
+        filter: brightness(1.08);
+        box-shadow: 0 14px 28px rgba(62, 164, 255, 0.18);
+      }
+
+      button:active {
+        transform: translateY(0);
+      }
+
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.65;
+        filter: none;
+        box-shadow: none;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--accent), #b32a2a 100%);
+        color: #fff;
+      }
+
+      .btn-primary:hover {
+        background: linear-gradient(135deg, #ff1a2b, #cd1017 100%);
+      }
+
+      .btn-secondary {
+        background: rgba(60, 60, 60, 0.9);
+        color: #eee;
+      }
+
+      .result-empty {
+        margin: 0;
+        padding: 18px;
+        border: 1px dashed rgba(229, 9, 20, 0.16);
+        border-radius: 16px;
+        background: rgba(18, 18, 18, 0.85);
+        color: var(--muted);
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 0 24px;
+        border-bottom: 1px solid rgba(229, 9, 20, 0.22);
+        margin-bottom: 10px;
+      }
+
+      .brand {
+        font-size: 1.1rem;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        color: var(--accent);
+        text-transform: uppercase;
+      }
+
+      .risk-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin-top: 0;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 8px 16px;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        background: rgba(62, 164, 255, 0.12);
+        color: var(--accent);
+      }
+
+      .risk-low {
+        background: rgba(49, 204, 141, 0.14);
+        color: var(--success);
+      }
+
+      .risk-medium {
+        background: rgba(247, 185, 85, 0.14);
+        color: var(--warning);
+      }
+
+      .risk-high {
+        background: rgba(255, 95, 122, 0.14);
+        color: #ff7e8f;
+      }
+
+      .risk-critical {
+        background: rgba(255, 95, 122, 0.22);
+        color: var(--danger);
+      }
+
+      .result-meta {
+        margin: 0;
+        color: #d1def8;
+      }
+
+      .result-meta + .result-meta {
+        margin-top: 10px;
+      }
+
+      .result-meta strong {
+        color: #eef3ff;
+      }
+
+      .indicators-title {
+        margin: 24px 0 14px;
+        font-size: 0.98rem;
+        color: #d8e2ff;
+      }
+
+      ul.indicators {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 14px;
+      }
+
+      ul.indicators li {
+        border: 1px solid rgba(62, 164, 255, 0.13);
+        border-radius: 18px;
+        padding: 18px 20px;
+        background: rgba(12, 18, 34, 0.88);
+      }
+
+      .indicator-title {
+        font-weight: 700;
+        color: #eef4ff;
+      }
+
+      .indicator-evidence {
+        margin-top: 6px;
+        color: #9fb8de;
+        font-size: 0.9rem;
+      }
+
+      .indicator-explanation {
+        margin-top: 8px;
+        color: #c4d2f5;
+        font-size: 0.94rem;
+      }
+
+      .error {
+        min-height: 1.2rem;
+        margin-top: 12px;
+        color: var(--danger);
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 1080px) {
+        .dashboard-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 820px) {
+        .container {
+          padding: 24px 16px 30px;
+        }
+
+        .kpi-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .sample-controls {
+          grid-template-columns: 1fr;
+        }
+
+        .field-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="topbar">
+        <div class="brand">PHISH WATCH</div>
+      </div>
+      <header class="hero">
+        <h1>Phishing Email Detection Dashboard</h1>
+        <p class="subtitle">
+          Analyze suspicious emails, classify their risk level, and review clear security explanations before taking action.
+        </p>
+      </header>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Dataset Overview</h2>
+          <span id="datasetMeta" class="muted"></span>
+        </div>
+        <div id="summaryBlock" class="kpi-grid">
+          <div class="kpi-card">
+            <div class="label">Low</div>
+            <div id="riskLow" class="value">-</div>
+          </div>
+          <div class="kpi-card">
+            <div class="label">Medium</div>
+            <div id="riskMedium" class="value">-</div>
+          </div>
+          <div class="kpi-card">
+            <div class="label">High</div>
+            <div id="riskHigh" class="value">-</div>
+          </div>
+          <div class="kpi-card">
+            <div class="label">Critical</div>
+            <div id="riskCritical" class="value">-</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="dashboard-grid">
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Email Input</h2>
+          </div>
+
+          <div class="sample-controls">
+            <div>
+              <label for="sampleSelect">Load sample email</label>
+              <select id="sampleSelect"></select>
+            </div>
+            <div style="align-self: end">
+              <button id="loadSampleBtn" class="btn-secondary" type="button">Load Selected Sample</button>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div>
+              <label for="fromName">From Name</label>
+              <input id="fromName" type="text" placeholder="Sender display name" />
+            </div>
+            <div>
+              <label for="fromEmail">From Email</label>
+              <input id="fromEmail" type="text" placeholder="sender@example.com" />
+            </div>
+            <div class="full">
+              <label for="subject">Subject</label>
+              <input id="subject" type="text" placeholder="Email subject" />
+            </div>
+            <div class="full">
+              <label for="body">Email Body</label>
+              <textarea id="body" placeholder="Paste the email body text"></textarea>
+            </div>
+            <div class="full">
+              <label for="links">Links (comma or newline separated)</label>
+              <textarea id="links" style="min-height: 80px" placeholder="https://example.com"></textarea>
+            </div>
+            <div>
+              <label for="attachments">Attachments (comma separated)</label>
+              <input id="attachments" type="text" placeholder="invoice.pdf, document.zip" />
+            </div>
+            <div>
+              <label for="trustedDomains">Trusted Domains (comma separated)</label>
+              <input id="trustedDomains" type="text" placeholder="company.com, payments.company.com" />
+            </div>
+          </div>
+
+          <div class="controls">
+            <button id="analyzeBtn" class="btn-primary" type="button">Analyze Email</button>
+            <button id="clearBtn" class="btn-secondary" type="button">Clear Form</button>
+          </div>
+          <div id="formError" class="error"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Analysis Result</h2>
+          </div>
+
+          <p id="resultEmpty" class="muted result-empty">
+            Run an analysis to view risk classification, explanations, and triggered indicators.
+          </p>
+
+          <div id="resultBlock" style="display: none">
+            <p class="risk-row">
+              <strong>Risk Level</strong>
+              <span id="riskBadge" class="badge">-</span>
+            </p>
+            <p class="result-meta"><strong>Score:</strong> <span id="score">-</span>/100</p>
+            <p class="result-meta"><strong>Likely Attack Type:</strong> <span id="attackType">-</span></p>
+            <p class="result-meta"><strong>Plain Explanation:</strong> <span id="plainSummary">-</span></p>
+            <p class="result-meta"><strong>Recommended Action:</strong> <span id="recommendedAction">-</span></p>
+            <h3 class="indicators-title">Triggered Indicators</h3>
+            <ul id="indicatorsList" class="indicators"></ul>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script>
+      const sampleSelect = document.getElementById("sampleSelect");
+      const loadSampleBtn = document.getElementById("loadSampleBtn");
+      const analyzeBtn = document.getElementById("analyzeBtn");
+      const clearBtn = document.getElementById("clearBtn");
+      const formError = document.getElementById("formError");
+
+      const fromNameInput = document.getElementById("fromName");
+      const fromEmailInput = document.getElementById("fromEmail");
+      const subjectInput = document.getElementById("subject");
+      const bodyInput = document.getElementById("body");
+      const linksInput = document.getElementById("links");
+      const attachmentsInput = document.getElementById("attachments");
+      const trustedDomainsInput = document.getElementById("trustedDomains");
+
+      const resultEmpty = document.getElementById("resultEmpty");
+      const resultBlock = document.getElementById("resultBlock");
+      const riskBadge = document.getElementById("riskBadge");
+      const scoreValue = document.getElementById("score");
+      const attackTypeValue = document.getElementById("attackType");
+      const plainSummaryValue = document.getElementById("plainSummary");
+      const recommendedActionValue = document.getElementById("recommendedAction");
+      const indicatorsList = document.getElementById("indicatorsList");
+
+      const riskLow = document.getElementById("riskLow");
+      const riskMedium = document.getElementById("riskMedium");
+      const riskHigh = document.getElementById("riskHigh");
+      const riskCritical = document.getElementById("riskCritical");
+      const datasetMeta = document.getElementById("datasetMeta");
+
+      const samplesById = {};
+
+      function splitInput(value) {
+        if (!value) return [];
+        return value
+          .split(/[\n,]/g)
+          .map((item) => item.trim())
+          .filter(Boolean);
+      }
+
+      function clearForm() {
+        fromNameInput.value = "";
+        fromEmailInput.value = "";
+        subjectInput.value = "";
+        bodyInput.value = "";
+        linksInput.value = "";
+        attachmentsInput.value = "";
+        trustedDomainsInput.value = "";
+        formError.textContent = "";
+      }
+
+      function populateFromSample(sample) {
+        fromNameInput.value = sample.from_name || "";
+        fromEmailInput.value = sample.from_email || "";
+        subjectInput.value = sample.subject || "";
+        bodyInput.value = sample.body || "";
+        linksInput.value = (sample.links || []).join("\n");
+        attachmentsInput.value = (sample.attachments || []).join(", ");
+        trustedDomainsInput.value = (sample.trusted_domains || []).join(", ");
+        formError.textContent = "";
+      }
+
+      function setRiskBadge(level) {
+        riskBadge.textContent = level || "Unknown";
+        riskBadge.className = "badge";
+        const key = (level || "").toLowerCase();
+        if (key === "low") riskBadge.classList.add("risk-low");
+        if (key === "medium") riskBadge.classList.add("risk-medium");
+        if (key === "high") riskBadge.classList.add("risk-high");
+        if (key === "critical") riskBadge.classList.add("risk-critical");
+      }
+
+      function createIndicatorElement(indicator) {
+        const item = document.createElement("li");
+
+        const title = document.createElement("div");
+        title.className = "indicator-title";
+        title.textContent = indicator.title || "Unnamed indicator";
+        item.appendChild(title);
+
+        if (indicator.evidence) {
+          const evidence = document.createElement("div");
+          evidence.className = "indicator-evidence";
+          evidence.textContent = "Evidence: " + indicator.evidence;
+          item.appendChild(evidence);
+        }
+
+        if (indicator.plain_explanation) {
+          const explanation = document.createElement("div");
+          explanation.className = "indicator-explanation";
+          explanation.textContent = indicator.plain_explanation;
+          item.appendChild(explanation);
+        }
+
+        return item;
+      }
+
+      function renderResult(result) {
+        resultEmpty.style.display = "none";
+        resultBlock.style.display = "block";
+
+        setRiskBadge(result.risk_level);
+        scoreValue.textContent = result.score ?? "-";
+        attackTypeValue.textContent = result.likely_attack_type || "Unknown";
+        plainSummaryValue.textContent = result.plain_language_summary || "No explanation available.";
+        recommendedActionValue.textContent = result.recommended_action || "No recommendation available.";
+
+        indicatorsList.innerHTML = "";
+        if (!result.triggered_indicators || result.triggered_indicators.length === 0) {
+          const item = document.createElement("li");
+          item.textContent = "No major red flags were triggered.";
+          indicatorsList.appendChild(item);
+          return;
+        }
+
+        result.triggered_indicators.forEach((indicator) => {
+          indicatorsList.appendChild(createIndicatorElement(indicator));
+        });
+      }
+
+      function setAnalyzeLoading(isLoading) {
+        analyzeBtn.disabled = isLoading;
+        analyzeBtn.textContent = isLoading ? "Analyzing..." : "Analyze Email";
+      }
+
+      async function loadSamples() {
+        const response = await fetch("/api/samples");
+        const data = await response.json();
+        sampleSelect.innerHTML = "";
+
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = "Select a sample email";
+        sampleSelect.appendChild(placeholder);
+
+        (data.samples || []).forEach((sample) => {
+          samplesById[sample.id] = sample;
+          const option = document.createElement("option");
+          option.value = sample.id;
+          option.textContent = sample.id + " | " + (sample.subject || "No subject");
+          sampleSelect.appendChild(option);
+        });
+      }
+
+      async function loadSummary() {
+        const response = await fetch("/api/summary");
+        const data = await response.json();
+        const summary = data.summary || {};
+        const breakdown = summary.risk_breakdown || {};
+
+        riskLow.textContent = breakdown.Low ?? 0;
+        riskMedium.textContent = breakdown.Medium ?? 0;
+        riskHigh.textContent = breakdown.High ?? 0;
+        riskCritical.textContent = breakdown.Critical ?? 0;
+
+        datasetMeta.textContent =
+          "Emails analyzed: " +
+          (summary.total_emails ?? 0) +
+          " • Label match: " +
+          (summary.detection_accuracy_percent ?? "N/A") +
+          "%";
+      }
+
+      async function analyzeEmail() {
+        formError.textContent = "";
+        const payload = {
+          from_name: fromNameInput.value,
+          from_email: fromEmailInput.value,
+          subject: subjectInput.value,
+          body: bodyInput.value,
+          links: splitInput(linksInput.value),
+          attachments: splitInput(attachmentsInput.value),
+          trusted_domains: splitInput(trustedDomainsInput.value),
+        };
+
+        if (!payload.subject && !payload.body) {
+          formError.textContent = "Enter at least a subject or email body to analyze.";
+          return;
+        }
+
+        setAnalyzeLoading(true);
+        try {
+          const response = await fetch("/api/analyze", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+
+          const data = await response.json();
+          if (!response.ok) {
+            formError.textContent = data.error || "Unable to analyze this email.";
+            return;
+          }
+
+          renderResult(data.result || {});
+        } finally {
+          setAnalyzeLoading(false);
+        }
+      }
+
+      loadSampleBtn.addEventListener("click", () => {
+        const id = sampleSelect.value;
+        if (!id || !samplesById[id]) return;
+        populateFromSample(samplesById[id]);
+      });
+
+      analyzeBtn.addEventListener("click", () => {
+        analyzeEmail().catch((error) => {
+          formError.textContent = "Analysis failed: " + error.message;
+        });
+      });
+
+      clearBtn.addEventListener("click", () => {
+        clearForm();
+      });
+
+      Promise.all([loadSamples(), loadSummary()]).catch((error) => {
+        formError.textContent = "Failed to load dashboard data: " + error.message;
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "indicator_weights": {
+    "spoofed_sender_domain": 22,
+    "urgent_language": 12,
+    "credential_request": 20,
+    "suspicious_link": 22,
+    "risky_attachment": 20,
+    "payment_request": 25,
+    "generic_greeting": 8
+  },
+  "risk_thresholds": {
+    "Critical": 70,
+    "High": 45,
+    "Medium": 20
+  }
+}
